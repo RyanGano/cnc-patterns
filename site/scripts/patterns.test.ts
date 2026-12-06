@@ -95,7 +95,7 @@ describe('loadPatterns', () => {
     writePattern(root, 'Box', { ...manifest, downloads: [{ label: 'One', path: 'Lid 2+3 #1.nc', description: 'x' }] })
     writeFileSync(join(root, 'Box', 'Lid 2+3 #1.nc'), 'G0')
     const { patterns, served } = loadPatterns(root)
-    expect(patterns[0].downloads[0].files[0].url).toBe('/files/test-box/Lid%202%2B3%20%231.nc')
+    expect(patterns[0].downloads[0].files[0].url).toBe('/files/test-box/Lid%202+3%20%231.nc')
     expect(served.has('/files/test-box/Lid 2+3 #1.nc')).toBe(true)
   })
 

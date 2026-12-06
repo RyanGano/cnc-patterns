@@ -59,9 +59,13 @@ function slugify(text: string): string {
     .replace(/^-|-$/g, '')
 }
 
-/** URL for a file path inside a pattern, each segment encoded. */
+/**
+ * URL for a file path inside a pattern, each segment encoded. `+` stays as it is: it's legal
+ * in a path, and static servers differ on whether they decode `%2B` back to it.
+ */
 function fileUrl(slug: string, rel: string): string {
-  return ['/files', slug, ...rel.split('/')].map((s, i) => (i === 0 ? s : encodeURIComponent(s))).join('/')
+  const segment = (s: string) => encodeURIComponent(s).replaceAll('%2B', '+')
+  return ['/files', slug, ...rel.split('/')].map((s, i) => (i === 0 ? s : segment(s))).join('/')
 }
 
 /** Every file under `dir`, as forward-slash paths relative to `base`, sorted. */
