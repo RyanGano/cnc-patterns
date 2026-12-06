@@ -2,9 +2,9 @@
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
-import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { defineConfig, loadEnv, normalizePath, type Plugin } from 'vite'
 import { buildStamp } from './scripts/buildStamp.ts'
-import { loadPatterns, servedBytes } from './scripts/patterns.ts'
+import { loadPatterns, servedBytes, type LoadedPatterns } from './scripts/patterns.ts'
 
 const PATTERNS_DIR = join(import.meta.dirname, '..', 'patterns')
 const VIRTUAL_ID = 'virtual:patterns'
@@ -26,17 +26,27 @@ function patternsPlugin(): Plugin {
       return `export const patterns = ${JSON.stringify(patterns)}`
     },
     configureServer(server) {
+      // Read once, then again only after a pattern file changes.
+      let loaded: LoadedPatterns | null = null
+      const watched = normalizePath(PATTERNS_DIR)
       server.watcher.add(PATTERNS_DIR)
       server.watcher.on('all', (_event, file) => {
-        if (!file.startsWith(PATTERNS_DIR)) return
+        if (!normalizePath(file).startsWith(watched)) return
+        loaded = null
         const mod = server.moduleGraph.getModuleById(RESOLVED_ID)
         if (mod) server.moduleGraph.invalidateModule(mod)
         server.ws.send({ type: 'full-reload' })
       })
       server.middlewares.use((req, res, next) => {
-        const path = decodeURIComponent((req.url ?? '').split('?')[0])
+        let path: string
+        try {
+          path = decodeURIComponent((req.url ?? '').split('?')[0])
+        } catch {
+          return next()
+        }
         if (!path.startsWith('/files/')) return next()
-        const entry = loadPatterns(PATTERNS_DIR).served.get(path)
+        loaded ??= loadPatterns(PATTERNS_DIR)
+        const entry = loaded.served.get(path)
         if (!entry) return next()
         res.setHeader('Content-Type', contentType(path))
         res.end(servedBytes(entry))

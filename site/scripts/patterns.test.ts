@@ -91,6 +91,27 @@ describe('loadPatterns', () => {
     expect(Object.keys(unzipSync(servedBytes(zip))).sort()).toEqual(['art/lid.svg', 'make.py'])
   })
 
+  it('zips a folder the same however its path is written', () => {
+    writePattern(root, 'Box', {
+      ...manifest,
+      downloads: [{ label: 'Card', path: './SD_CARD/', description: 'x' }],
+    })
+    const zip = loadPatterns(root).served.get('/files/test-box/test-box-card.zip')
+    if (!zip) throw new Error('no zip')
+    expect(Object.keys(unzipSync(servedBytes(zip))).sort()).toEqual(['A_EM18.nc', 'B_EM18.nc'])
+  })
+
+  it('refuses two downloads whose zips would share a name', () => {
+    writePattern(root, 'Box', {
+      ...manifest,
+      downloads: [
+        { label: 'SD card', path: 'SD_CARD', description: 'x' },
+        { label: 'SD-card', path: 'make.py', description: 'y' },
+      ],
+    })
+    expect(() => loadPatterns(root)).toThrow(/"SD-card" download's zip, test-box-sd-card\.zip, clashes/)
+  })
+
   it('encodes awkward file names in URLs', () => {
     writePattern(root, 'Box', { ...manifest, downloads: [{ label: 'One', path: 'Lid 2+3 #1.nc', description: 'x' }] })
     writeFileSync(join(root, 'Box', 'Lid 2+3 #1.nc'), 'G0')

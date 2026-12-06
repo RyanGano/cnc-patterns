@@ -10,7 +10,7 @@ measured from work zero) and flags:
   * X or Y travel over the design limit (250 x 145 mm), or Z travel over 25 mm
   * moves to negative X or Y (behind the zero corner)
   * files in an SD_CARD folder whose name is over 19 characters, or that lack CR/LF line endings
-  * a spindle start (M3/M4) before the first cutting move below Z0 with no boundary trace before it
+  * a spindle start (M3/M4) before any X/Y move, so there was no boundary trace first
 
 Exit code 1 if anything is flagged. Assumes absolute mm (G90 G21), which every pattern uses.
 """
@@ -48,9 +48,8 @@ def check(path):
     lo = [0.0, 0.0, 0.0]
     hi = [0.0, 0.0, 0.0]
     moved_xy = False
-    spindle_on_at = None
-    first_cut_at = None
-    for i, line in enumerate(raw.decode('ascii', 'replace').splitlines(), 1):
+    traced_before_spindle = None   # set when the spindle first starts
+    for line in raw.decode('ascii', 'replace').splitlines():
         line = re.sub(r'\(.*?\)|;.*', '', line)
         words = WORD.findall(line)
         if not words:
@@ -60,12 +59,10 @@ def check(path):
             if letter == 'X': x = v; moved_xy = True
             elif letter == 'Y': y = v; moved_xy = True
             elif letter == 'Z': z = v
-            elif letter == 'M' and int(v) in (3, 4) and spindle_on_at is None:
-                spindle_on_at = i
+            elif letter == 'M' and int(v) in (3, 4) and traced_before_spindle is None:
+                traced_before_spindle = moved_xy
         for k, v in enumerate((x, y, z)):
             lo[k] = min(lo[k], v); hi[k] = max(hi[k], v)
-        if z < 0 and first_cut_at is None:
-            first_cut_at = i
 
     span_x, span_y, span_z = hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]
     if span_x > LIMIT_X:
@@ -76,8 +73,8 @@ def check(path):
         problems.append(f'Z travel {span_z:.1f} mm is over the {LIMIT_Z:.0f} mm limit')
     if lo[0] < -0.001 or lo[1] < -0.001:
         problems.append(f'moves behind the zero corner (X min {lo[0]:.1f}, Y min {lo[1]:.1f})')
-    if spindle_on_at is not None and first_cut_at is not None and spindle_on_at < 20 and not moved_xy:
-        problems.append('no boundary trace before the spindle starts')
+    if traced_before_spindle is False:
+        problems.append('the spindle starts before any X/Y move: add the boundary trace first')
 
     summary = (f'X {lo[0]:.1f}..{hi[0]:.1f}  Y {lo[1]:.1f}..{hi[1]:.1f}  Z {lo[2]:.2f}..{hi[2]:.1f}')
     return summary, problems

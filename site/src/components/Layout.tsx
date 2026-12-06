@@ -1,17 +1,13 @@
-import { useEffect } from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { UpdateBanner } from './UpdateBanner'
 
 export function Layout() {
   const { pathname } = useLocation()
 
-  // A new page starts at the top, like a normal page load.
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-
   return (
     <>
+      {/* A new page starts at the top; Back and Forward return to where the visitor was. */}
+      <ScrollRestoration />
       <a className="skip" href="#main">
         Skip to content
       </a>

@@ -11,10 +11,13 @@ import type { Download, Pattern } from '../src/patternTypes.ts'
  * works out what the site serves: the page data, and each file or zip at its URL.
  */
 
+/** A path inside the pattern folder, normalised: forward slashes, no `./`, no trailing slash. */
 const relPath = z
   .string()
   .min(1)
   .refine((p) => !p.startsWith('/') && !p.split(/[\\/]/).includes('..'), 'must stay inside the pattern folder')
+  .transform((p) => posix.normalize(p.replaceAll('\\', '/')).replace(/\/+$/, ''))
+  .refine((p) => p !== '.' && p !== '', 'must name a file or folder inside the pattern folder')
 
 const manifestSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'lowercase words joined by hyphens'),
@@ -118,6 +121,7 @@ export function loadPatterns(patternsDir: string): LoadedPatterns {
       served.set(decodeURIComponent(url), { kind: 'file', path: join(dir, rel) })
       return url
     }
+    const zipUrls = new Set<string>()
 
     const downloads: Download[] = m.downloads.map((d) => {
       const roots = typeof d.path === 'string' ? [d.path] : d.path
@@ -128,6 +132,10 @@ export function loadPatterns(patternsDir: string): LoadedPatterns {
       const single = typeof d.path === 'string' && statSync(join(dir, d.path)).isDirectory() ? `${d.path}/` : ''
       const zipName = `${m.slug}-${slugify(d.label)}.zip`
       const zipUrl = `/files/${m.slug}/${zipName}`
+      if (zipUrls.has(zipUrl) || served.has(zipUrl)) {
+        throw new Error(`patterns/${folder}/pattern.json: the "${d.label}" download's zip, ${zipName}, clashes with another download or file`)
+      }
+      zipUrls.add(zipUrl)
       served.set(zipUrl, {
         kind: 'zip',
         entries: rels.map((rel) => ({ name: single ? rel.slice(single.length) : rel, path: join(dir, rel) })),
