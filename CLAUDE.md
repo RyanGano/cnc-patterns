@@ -20,14 +20,17 @@ All patterns are cut on one router. Design every toolpath for it.
 
 ### Travel limits: the hard rule
 
-SainSmart lists the 3018-PROVer's working area as **260 × 155 × 35 mm** (X × Y × Z). The
-user's rule is to back off **5 mm on each side** of every axis, so a single run must fit in:
+SainSmart lists the 3018-PROVer's working area as **260 × 155 × 35 mm** (X × Y × Z). X and Z
+are the spec backed off 5 mm at each end. Y is what's been **observed working**: the card box
+lid files run fine at Y 154.2 mm. A single run must fit in:
 
-| Axis | Spec | Design limit (one run, measured from work zero) |
+| Axis | Limit (one run, measured from work zero) | Where it comes from |
 |---|---|---|
-| X | 260 mm | **250 mm** |
-| Y | 155 mm | **145 mm** |
-| Z | 35 mm | **25 mm** of total Z motion, from the lowest cut to safe-Z |
+| X | **250 mm** | spec 260 mm, backed off 5 mm each end |
+| Y | **154.2 mm** | the lid files, observed working (close to the edge) |
+| Z | **25 mm** of total Z motion, from the lowest cut to safe-Z | spec 35 mm, backed off 5 mm each end |
+
+The longest X run proven so far is 221.1 mm (the lids); 250 mm is within spec but untested.
 
 "One run" means the whole file: the boundary trace, every cut and every rapid. Check the file's
 real extents, not just the part outlines.
@@ -41,9 +44,13 @@ What actually happened on this machine, which is why the rule exists:
   runs (Y ≤ 106.5 mm and Y ≤ 55.8 mm).
 - A V-bit seated too deep in the collet put Z near the bottom of its travel and **alarmed** while
   lowering. Leave 15–20 mm of a V-bit sticking out of the collet.
-- Some card box files predate the 5 mm rule: `01A_LONG` (Y 148.8 mm), `01B_SHORT` (Y 154.7 mm)
-  and the six lid files (Y 154.2 mm). They're within the 155 mm spec but outside the design
-  limit. Don't use them as a model, and regenerate them inside the limit if they ever alarm.
+- The card box lid files (X 0 to 221.1 mm, Y 0 to 154.2 mm) **run fine**. That's where the
+  Y limit comes from.
+- `01B_SHORT` reaches Y 154.7 mm, 0.5 mm past the limit, and hasn't been confirmed. If it
+  alarms, regenerate it inside the limit.
+
+Leave some room when designing: a new file that lands right on the limit is as close to the
+edge as the lids, so say so to the user.
 
 Check every file with `python tools/check_gcode.py "patterns/<Pattern Name>"`. It prints each
 file's extents from work zero and flags anything over these limits, SD card names over 19

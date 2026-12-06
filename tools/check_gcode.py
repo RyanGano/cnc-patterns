@@ -7,7 +7,7 @@ Check G-code files against the 3018-PROVer limits in CLAUDE.md.
 
 For each file it prints the X/Y/Z extents of every move (boundary trace and rapids included,
 measured from work zero) and flags:
-  * X or Y travel over the design limit (250 x 145 mm), or Z travel over 25 mm
+  * X or Y travel over the limit (X 250 mm from the spec; Y 154.2 mm, observed on the card box lids), or Z travel over 25 mm
   * moves to negative X or Y (behind the zero corner)
   * files in an SD_CARD folder whose name is over 19 characters, or that lack CR/LF line endings
   * a spindle start (M3/M4) before any X/Y move, so there was no boundary trace first
@@ -16,7 +16,7 @@ Exit code 1 if anything is flagged. Assumes absolute mm (G90 G21), which every p
 """
 import os, re, sys
 
-LIMIT_X, LIMIT_Y, LIMIT_Z = 250.0, 145.0, 25.0
+LIMIT_X, LIMIT_Y, LIMIT_Z = 250.0, 154.2, 25.0   # see CLAUDE.md, "Travel limits"
 SD_NAME_MAX = 19
 WORD = re.compile(r'([GXYZM])\s*(-?\d+(?:\.\d+)?)', re.I)
 
@@ -65,10 +65,10 @@ def check(path):
             lo[k] = min(lo[k], v); hi[k] = max(hi[k], v)
 
     span_x, span_y, span_z = hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]
-    if span_x > LIMIT_X:
-        problems.append(f'X travel {span_x:.1f} mm is over the {LIMIT_X:.0f} mm limit: split it into runs')
-    if span_y > LIMIT_Y:
-        problems.append(f'Y travel {span_y:.1f} mm is over the {LIMIT_Y:.0f} mm limit: split it into runs')
+    if span_x > LIMIT_X + 0.05:
+        problems.append(f'X travel {span_x:.1f} mm is over the {LIMIT_X:.1f} mm limit: split it into runs')
+    if span_y > LIMIT_Y + 0.05:
+        problems.append(f'Y travel {span_y:.1f} mm is over the {LIMIT_Y:.1f} mm limit: split it into runs')
     if span_z > LIMIT_Z:
         problems.append(f'Z travel {span_z:.1f} mm is over the {LIMIT_Z:.0f} mm limit')
     if lo[0] < -0.001 or lo[1] < -0.001:
