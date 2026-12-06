@@ -46,8 +46,9 @@ What actually happened on this machine, which is why the rule exists:
   lowering. Leave 15–20 mm of a V-bit sticking out of the collet.
 - The card box lid files (X 0 to 221.1 mm, Y 0 to 154.2 mm) **run fine**. That's where the
   Y limit comes from.
-- `01B_SHORT` reaches Y 154.7 mm, 0.5 mm past the limit, and hasn't been confirmed. If it
-  alarms, regenerate it inside the limit.
+- `01B_SHORT` (Y 0 to 154.7 mm) also **runs fine**. It's 0.5 mm past the limit and stays as it
+  is, so the checker flagging it is expected. Don't raise the limit to match it: 154.2 mm stays
+  the limit for new files.
 
 Leave some room when designing: a new file that lands right on the limit is as close to the
 edge as the lids, so say so to the user.
