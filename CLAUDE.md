@@ -68,7 +68,9 @@ The machine cuts slightly **wide**. For box joints in 5.3 mm plywood with a 1/8"
 - Finger fit **−0.25 mm** per face (fingers drawn wider than the slots) was right. 0.00 to
   −0.20 were loose.
 - Sliding lid tongue: **0.05 mm** thinner than its groove. Glued base tongue: **0.00 mm**.
-- Divider dados exactly the board thickness.
+- Divider dados exactly the board thickness, with the divider's slotted edges (ends and bottom)
+  stepped **0.2 mm** thinner on one face. A full-thickness divider was just too tight to go in,
+  because the plywood's thickness varies.
 
 Treat these as a starting point for a new material or bit, and cut a fit coupon first.
 
@@ -105,6 +107,11 @@ Every file a pattern ships follows the card box conventions:
    neighbouring parts; small holding tabs on through-cuts.
 4. One bit per file, named in the file name. When a job needs two bits, it's two files run in
    order (`_1_` then `_2_`), and the second re-zeroes Z only.
+5. **Two-bit jobs get a zero notch.** An alarm (a limit switch hit) wipes the X/Y zero, and
+   re-finding the corner by eye ruined two lid sets. So the `_1_` file drills a small V-bit
+   notch at X0 Y0 (the board corner, about 1 mm across) right after its trace. Both files run
+   the same opening: trace, then a **zero check** that holds the bit 1 mm above X0 Y0 for 4 s.
+   To recover, the user seats the V-bit tip in the notch and sets X/Y there.
 
 ## Repo layout
 

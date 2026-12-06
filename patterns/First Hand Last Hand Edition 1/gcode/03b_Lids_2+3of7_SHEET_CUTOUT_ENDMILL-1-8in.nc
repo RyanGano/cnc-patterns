@@ -19,6 +19,10 @@ G1 X1.000 Y1.000
 G0 X0 Y0
 G4 P1
 (END BOUNDARY TRACE)
+(ZERO CHECK - bit drops to 1 mm above X0 Y0 for 4 s: it should sit right over the corner notch, or the bare corner on a first run)
+G0 Z1.000
+G4 P4
+G0 Z5.000
 M3 S10000
 G4 P3
 (Lid_2of7 pocket: rabbet -> tongue 3.35, 1.95 deep)

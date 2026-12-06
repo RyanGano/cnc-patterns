@@ -19,8 +19,36 @@ G1 X1.000 Y1.000
 G0 X0 Y0
 G4 P1
 (END BOUNDARY TRACE)
+(ZERO CHECK - bit drops to 1 mm above X0 Y0 for 4 s: it should sit right over the corner notch, or the bare corner on a first run)
+G0 Z1.000
+G4 P4
+G0 Z5.000
 M3 S10000
 G4 P3
+(ZERO NOTCH at X0 Y0, 3.0 mm deep - re-find zero here after an alarm)
+G0 X0.000 Y0.000
+G0 Z0.500
+G1 Z-0.300 F50
+G0 Z0.500
+G1 Z-0.600 F50
+G0 Z0.500
+G1 Z-0.900 F50
+G0 Z0.500
+G1 Z-1.200 F50
+G0 Z0.500
+G1 Z-1.500 F50
+G0 Z0.500
+G1 Z-1.800 F50
+G0 Z0.500
+G1 Z-2.100 F50
+G0 Z0.500
+G1 Z-2.400 F50
+G0 Z0.500
+G1 Z-2.700 F50
+G0 Z0.500
+G1 Z-3.000 F50
+G0 Z0.500
+G0 Z5.000
 (small text: carved out solid, slow)
 G0 X32.390 Y139.101
 G0 Z0.500

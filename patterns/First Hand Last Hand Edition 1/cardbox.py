@@ -50,6 +50,7 @@ P = dict(
     dado_d=2.5,           # divider dado depth in front/back
     dado_fit=0.00,        # divider slots = exactly the board thickness
     base_dado_d=1.5,      # divider dado depth in the base
+    divider_trim=0.2,     # divider edges that go into slots are cut this much thinner (one face)
     notch_r=12.7,         # thumb notch radius in the back wall (1/2")
     finger_target=7.5,    # approximate finger width
     # fit coupon 2 (coupon 1 was 0.00..0.20 and 0.15..0.45: all too loose on this machine)
@@ -72,13 +73,14 @@ P = dict(
 # Engraving tool presets (--engrave-bit)
 ENGRAVE_BITS = {
     # flat 1.2 mm end mill: line width = 1.2 mm at any depth
-    '1.2mm': dict(detail_bit=1.2, engrave_depth=0.6, engrave_doc=0.3,
+    '1.2mm': dict(detail_bit=1.2, engrave_depth=0.6, engrave_doc=0.3, notch_depth=1.0,
                   engrave_feed=300, engrave_plunge=80, engrave_tool='FLAT-1.2mm-bit',
                   tool_desc='1.2mm flat end mill'),
     # Genmitsu 70V20: 20 deg V-bit, 0.1 mm tip. width = 0.1 + 2*depth*tan(10deg)
     # 0.5 mm deep -> ~0.28 mm line. Light passes: the tip is fragile.
     'vbit20': dict(detail_bit=0.1 + 2 * 0.5 * math.tan(math.radians(10)),
                    engrave_depth=0.5, engrave_doc=0.2, engrave_feed=350,
+                   notch_depth=3.0,   # zero notch: cone ~1.2 mm across at the corner
                    engrave_plunge=50, engrave_tool='VBIT-20deg',
                    # small text is carved out solid (not outlined): shallower, slow,
                    # concentric passes 0.15 mm apart (line width ~0.24 mm at 0.4 deep)
@@ -216,7 +218,18 @@ def build(P):
     dw = Win + 2 * (P['dado_d'] - 0.3)
     dz0 = floor - P['base_dado_d']
     dh = div_top - dz0
-    parts.append(Part('Divider', box(0, 0, dw, dh), [], 'either face up'))
+    # Board thickness varies, so a full-thickness divider can bind in slots cut
+    # exactly the board thickness. Step the top face down along the two ends
+    # (into the front/back slots) and the bottom edge (into the base slot),
+    # 0.5 mm past where each edge goes in. The top edge stays full thickness.
+    dout = box(0, 0, dw, dh)
+    pk = []
+    if P.get('divider_trim', 0) > 0:
+        ins = P['dado_d'] - 0.3 + 0.5
+        keep = box(ins, P['base_dado_d'] + 0.5, dw - ins, dh + 10)
+        drab = dout.buffer(r + 0.6, join_style=2).difference(keep)
+        pk = [(drab, P['divider_trim'], 'edge trim %.2f thinner for the slots' % P['divider_trim'])]
+    parts.append(Part('Divider', dout, pk, 'either face up'))
 
     dims = dict(L=L, W=W, H=H, Hf=Hf, zg=zg, floor=floor, div_top=div_top,
                 g_base=g_base, g_lid=g_lid, back_iv=back_iv, front_iv=front_iv,
@@ -454,7 +467,9 @@ class G:
                 'M5', 'G0 Z%.3f' % self.P['safe_z'], 'G0 X0 Y0',
                 'G1 X%.3f Y%.3f F%d' % (x0, y0, f), 'G1 X%.3f Y%.3f' % (x1, y0),
                 'G1 X%.3f Y%.3f' % (x1, y1), 'G1 X%.3f Y%.3f' % (x0, y1),
-                'G1 X%.3f Y%.3f' % (x0, y0), 'G0 X0 Y0', 'G4 P1', '(END BOUNDARY TRACE)']
+                'G1 X%.3f Y%.3f' % (x0, y0), 'G0 X0 Y0', 'G4 P1', '(END BOUNDARY TRACE)'] + (
+               ['(ZERO CHECK - bit drops to 1 mm above X0 Y0 for 4 s: it should sit right over the corner notch, or the bare corner on a first run)',
+                'G0 Z1.000', 'G4 P4', 'G0 Z%.3f' % self.P['safe_z']] if getattr(self, 'zero_check', False) else [])
 
     def end(self):
         self.retract()
@@ -535,6 +550,18 @@ def profile(gc, outline, P, dx, dy, T):
             gc.line(bpt[0] + dx, bpt[1] + dy, P['feed'])
     gc.retract()
     return path
+
+
+def zero_notch(gc, P):
+    """Drill the detail bit straight down at X0 Y0 (the board corner) in small
+    pecks. Left behind: a notch whose point is exactly the work zero, so the
+    zero can be found again after an alarm or a moved board."""
+    gc.l.append('(ZERO NOTCH at X0 Y0, %.1f mm deep - re-find zero here after an alarm)' % P['notch_depth'])
+    gc.rapid_to(0.0, 0.0)
+    for z in depth_layers(P['notch_depth'], 0.3):
+        gc.zmove(z, P['engrave_plunge'])
+        gc.l.append('G0 Z0.500'); gc.z = 0.5
+    gc.retract()
 
 
 def engrave(gc, lines, P, dx, dy):
@@ -938,6 +965,7 @@ def main(argv=None):
     gc = sheet_gcode(tag + ' CUTOUT', placed, stock, P, T)
     gc.l[1] = gc.l[1].replace('INSIDE face up', 'TOP (outside, engraved) face up')
     gc.l.insert(3, '(run AFTER the ENGRAVE file - same X/Y zero, re-zero Z)')
+    gc.zero_check = True
     open(os.path.join(G_DIR, '03b_%s_CUTOUT_ENDMILL-1-8in.nc' % tag), 'w', newline='\r\n').write(gc.end())
     if any(l.engrave for l in lids):
         ge = G(P, P.get('tool_desc', 'detail bit'), tag + ' ENGRAVE (run BEFORE the CUTOUT file)',
@@ -948,6 +976,8 @@ def main(argv=None):
         # where the whole lid job will reach before anything is cut
         ge.trace_rect = gc.extent()
         ge.l.insert(3, '(boundary trace = the full lid CUTOUT area, same as the cutout file)')
+        ge.zero_check = True
+        zero_notch(ge, P)
         for l, dx, dy in placed:
             if l.fill:
                 ge.l.append('(small text: carved out solid, slow)')
