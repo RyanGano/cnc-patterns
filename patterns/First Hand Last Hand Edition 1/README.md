@@ -59,7 +59,10 @@ To change them later, double-click `Regenerate_CardBox.pyw` (it opens with these
 `gcode/single_parts_for_recuts/` holds each wall, the base and the divider as its own file. Use those only to re-cut a single piece that broke or came out wrong.
 
 ## Assembly
-1. Dry-fit everything first.
+1. Dry-fit everything first. Small round divots in each wall's base groove show where it goes:
+   the groove with divots is the bottom, and at every corner the two walls carry the same count,
+   **1 at the right corners and 2 at the left** (seen from the front, the lowered wall).
+   The base hides them once it's glued in.
 2. Glue the four corners with the base sitting in its groove. Put glue on the base edges too.
 3. Glue the divider into its dados.
 4. Leave the lid unglued. It slides in from the front over the lowered wall.

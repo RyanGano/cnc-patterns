@@ -69,8 +69,30 @@ G1 X81.637 Y59.975 F400
 G1 X79.512 Y59.975 F400
 G1 X79.512 Y12.152 F400
 G1 X81.637 Y12.152 F400
-(profile cut-out with 4 holding tabs + finishing pass)
+(Front position divots: 3, 3.2 mm deep, in the base groove)
 G0 Z5.000
+G0 X14.175 Y8.875
+G0 Z0.500
+G1 Z-0.800 F120
+G1 Z-1.600 F120
+G1 Z-2.400 F120
+G1 Z-3.200 F120
+G0 Z5.000
+G0 X146.975 Y8.875
+G0 Z0.500
+G1 Z-0.800 F120
+G1 Z-1.600 F120
+G1 Z-2.400 F120
+G1 Z-3.200 F120
+G0 Z5.000
+G0 X141.975 Y8.875
+G0 Z0.500
+G1 Z-0.800 F120
+G1 Z-1.600 F120
+G1 Z-2.400 F120
+G1 Z-3.200 F120
+G0 Z5.000
+(profile cut-out with 4 holding tabs + finishing pass)
 G0 X158.562 Y18.072
 G0 Z0.500
 G1 Z-0.933 F120

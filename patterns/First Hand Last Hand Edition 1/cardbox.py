@@ -52,6 +52,11 @@ P = dict(
     base_dado_d=1.5,      # divider dado depth in the base
     divider_trim=0.2,     # divider edges that go into slots are cut this much thinner (one face)
     notch_r=12.7,         # thumb notch radius in the back wall (1/2")
+    # position divots in the wall base grooves: at every corner both walls carry
+    # the same count (box RIGHT corners 1, LEFT corners 2), so they show which
+    # wall goes where and which edge is the bottom. Hidden by the base tongue.
+    divot_below=0.5,      # divot floor this far below the base groove floor
+    divot_in=(10.0, 15.0),  # divot centres from the end of the wall
     finger_target=7.5,    # approximate finger width
     # fit coupon 2 (coupon 1 was 0.00..0.20 and 0.15..0.45: all too loose on this machine)
     coupon_fits=[-0.05, -0.10, -0.15, -0.20, -0.25],   # pairs 1..5 (negative = tighter than drawn)
@@ -130,6 +135,7 @@ class Part:
         self.pockets = list(pockets)    # [(Polygon region, depth, label)]
         self.engrave = []               # list of LineStrings
         self.fill = []                  # polygons carved out solid (small text)
+        self.divots = []                # (u, v) plunge points, see divot_below
         self.notes = notes
 
 
@@ -164,6 +170,11 @@ def build(P):
           (box(L / 2 - dado_w / 2, b + w - 0.01, L / 2 + dado_w / 2, div_top + r + 0.5),
            P['dado_d'], 'divider dado')]
     parts.append(Part('Front', pan, pk, 'inside face up; lid slides out over this wall'))
+    # divots: centred in the base groove. Seen inside face up, the front's u=0
+    # end is the box RIGHT; the back's u=0 end is the box LEFT.
+    dv = b + w / 2
+    near, far = P['divot_in']
+    parts[-1].divots = [(near, dv), (L - near, dv), (L - far, dv)]
 
     # ---- BACK -------------------------------------------------------------
     pan = box(0, 0, L, H)
@@ -175,6 +186,7 @@ def build(P):
           (box(L / 2 - dado_w / 2, b + w - 0.01, L / 2 + dado_w / 2, div_top + r + 0.5),
            P['dado_d'], 'divider dado')]
     parts.append(Part('Back', pan, pk, 'inside face up; thumb notch on top edge'))
+    parts[-1].divots = [(near, dv), (far, dv), (L - near, dv)]
 
     # ---- SIDES --------------------------------------------------------------
     # side notches = where the front/back have tabs
@@ -192,6 +204,8 @@ def build(P):
         side = 'LEFT' if front_end == 'L' else 'RIGHT'
         parts.append(Part(name, pan, pk,
                           f'{side} side, inside face up; FRONT end is on the {"left" if front_end=="L" else "right"}'))
+        ins = P['divot_in'][:2 if side == 'LEFT' else 1]
+        parts[-1].divots = [(u, dv) for u in ins] + [(W - u, dv) for u in ins]
 
     # ---- BASE ---------------------------------------------------------------
     c, fg = P['tongue_gap'], P['field_gap']
@@ -564,6 +578,26 @@ def zero_notch(gc, P):
     gc.retract()
 
 
+def divots(gc, part, P, dx, dy):
+    """Plunge the main bit at each of the part's divot points, down to
+    divot_below under the base groove floor (the groove is already cut)."""
+    if not part.divots:
+        return
+    depth = P['groove_d'] + P['divot_below']
+    gc.l.append('(%s position divots: %d, %.1f mm deep, in the base groove)' % (part.name, len(part.divots), depth))
+    for u, v in part.divots:
+        gc.rapid_to(u + dx, v + dy)
+        for z in depth_layers(depth, P['doc']):
+            gc.zmove(z, P['plunge'])
+        gc.retract()
+
+
+def divot_svg(part, P, dx, dy, H):
+    return ''.join('<circle id="%s_divot_%.2fmm" cx="%.3f" cy="%.3f" r="%.3f" fill="#444"/>'
+                   % (part.name, P['groove_d'] + P['divot_below'], u + dx, H - (v + dy), P['bit'] / 2)
+                   for u, v in part.divots)
+
+
 def engrave(gc, lines, P, dx, dy):
     for z in depth_layers(P['engrave_depth'], P['engrave_doc']):
         for ln in lines:
@@ -611,6 +645,7 @@ def part_gcode(part, P, T):
     for reg, depth, label in part.pockets:
         gc.l.append('(pocket: %s, %.2f deep)' % (label, depth))
         pocket(gc, reg, depth, P, dx, dy)
+    divots(gc, part, P, dx, dy)
     gc.l.append('(profile cut-out with %d holding tabs + finishing pass)' % P['tabs'])
     profile(gc, part.outline, P, dx, dy, T)
     return gc, (dx, dy), stock
@@ -639,6 +674,7 @@ def part_svg(part, P, offset, stock):
                     poly_d(reg.intersection(part.outline.buffer(P['bit'])), dx, dy, Hd)))
     o.append('<path id="cut_outside_through" fill="none" stroke="#000" stroke-width="0.2" d="%s"/>'
              % poly_d(part.outline, dx, dy, Hd))
+    o.append(divot_svg(part, P, dx, dy, Hd))
     if part.engrave:
         d = ' '.join('M' + ' L'.join('%.3f,%.3f' % (x + dx, Hd - (y + dy)) for x, y in ln.coords)
                      for ln in part.engrave)
@@ -833,6 +869,7 @@ def sheet_gcode(title, placed, stock, P, T):
         for reg, depth, label in part.pockets:
             gc.l.append('(%s pocket: %s, %.2f deep)' % (part.name, label, depth))
             pocket(gc, reg, depth, P, dx, dy)
+        divots(gc, part, P, dx, dy)
     for part, dx, dy in placed:
         gc.l.append('(%s cut-out with holding tabs + finishing pass)' % part.name)
         profile(gc, part.outline, P, dx, dy, T)
@@ -853,6 +890,8 @@ def sheet_svg(placed, stock, P, title):
                         poly_d(reg.intersection(part.outline.buffer(P['bit'])), dx, dy, Hd)))
         o.append('<path id="%s_cut_outside_through" fill="none" stroke="#000" stroke-width="0.2" d="%s"/>'
                  % (part.name, poly_d(part.outline, dx, dy, Hd)))
+        if part.divots:
+            o.append(divot_svg(part, P, dx, dy, Hd))
         cx = (part.outline.bounds[0] + part.outline.bounds[2]) / 2 + dx
         cy = Hd - ((part.outline.bounds[1] + part.outline.bounds[3]) / 2 + dy)
         o.append('<text x="%.1f" y="%.1f" font-size="5" text-anchor="middle" fill="#06c" '
