@@ -1,0 +1,45 @@
+{
+  "slug": "first-hand-last-hand-edition-1",
+  "title": "First Hand Last Hand, Edition 1",
+  "summary": "A box-jointed card box with a sliding engraved lid and a centre divider that holds two poker decks. Six boxes, lids numbered 2 to 7 of 7.",
+  "added": "2026-12-05",
+  "status": "ready",
+  "machine": "Genmitsu 3018-PROVer",
+  "material": "5.3 mm plywood",
+  "finishedSize": "6.02 × 4.14 × 2.72 in",
+  "bits": [
+    "1/8\" (3.175 mm) 2-flute flat end mill, downcut",
+    "20° V-bit, 0.1 mm tip (Genmitsu 70V20) for the lid art"
+  ],
+  "image": "art/BoxTopJointless.svg",
+  "imageAlt": "The First Hand Last Hand lid art",
+  "cutList": "cut-list.html",
+  "readme": "README.md",
+  "downloads": [
+    {
+      "label": "SD card files",
+      "path": "SD_CARD",
+      "description": "Short-named G-code. Copy the files (not the folder) to the root of the micro SD card."
+    },
+    {
+      "label": "Re-cut files",
+      "path": "SD_CARD_recuts",
+      "description": "One file per wall, base and divider, for replacing a single broken part."
+    },
+    {
+      "label": "Full-name G-code",
+      "path": "gcode",
+      "description": "The same toolpaths with descriptive names, plus the 1.2 mm flat-bit lid engraving."
+    },
+    {
+      "label": "Easel SVGs",
+      "path": "svg",
+      "description": "Every sheet at full size in mm, for Easel or other CAM."
+    },
+    {
+      "label": "Generator",
+      "path": ["cardbox.py", "Regenerate_CardBox.pyw", "Schoolbell-Regular.ttf", "art/BoxTopJointless.svg"],
+      "description": "The Python script that makes every file above. Double-click Regenerate_CardBox.pyw to rebuild with a new board thickness or fit."
+    }
+  ]
+}

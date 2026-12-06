@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+.vs/
+.vscode/
+.claude/settings.local.json
+__pycache__/
+*.pyc

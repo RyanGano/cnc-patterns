@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Box Cut List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shop traveler - plain, exact, readable at arm's length next to the machine.
+   IDEA: the paper cut sheet clipped to the CNC, with each blank drawn to scale.
+   PICTURE: the three blanks as they sit on the spoilboard, face-up side stamped on each.
+   COLOUR and TYPE: plywood tan field, charcoal ink, safety orange for "which face is up". Barlow Condensed + Barlow.
+   LAYOUT: answer first, the three blanks, the full cut table, run order with tick boxes. */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe3,#171512);--ink:light-dark(#1f1b16,#efe7da);--mute:light-dark(#6b6155,#a99d8c);--ply:light-dark(#e3c28f,#5a4630);--plyk:light-dark(#b8955f,#8d7150);--pk:light-dark(#8a6a3f,#c4a27a);--line:light-dark(#d9ccb8,#3a332b);--card:light-dark(#fffaf2,#211d18);--acc:#e2580b;--acc2:light-dark(#1f5fa8,#7fb2ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.backlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--ply);border-bottom:3px solid var(--plyk)}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.top .sub{font-size:18px;max-width:62ch;margin:10px 0 0}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.face{background:var(--card);border:1px solid var(--plyk);border-radius:6px;padding:16px 18px}
+.face b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.face b.t{color:var(--acc2)}
+.face span{display:block;font-weight:600;margin-top:2px}
+.face p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.faces{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top"><div class="wrap">
+  <a class="backlink" href="/patterns/first-hand-last-hand-edition-1">← First Hand Last Hand, Edition 1</a>
+  <h1>Card box cut list: 16 blanks of 5.3 mm board make all six boxes</h1>
+  <p class="sub">One walls blank and one base + divider blank per box, three lid blanks with two lids each, and one fit coupon. Every blank goes on the machine with its grooves facing up.</p>
+  <div class="faces">
+    <div class="face"><b>INSIDE UP</b><span>Walls and base</span><p>Yes, as you assumed. The grooves, divider slots and base slot are cut into the face that's up, and that face becomes the inside of the box.</p></div>
+    <div class="face"><b class="t">TOP UP</b><span>Lids: the exception</span><p>The face that's up becomes the outside top of the box. The engraving goes on it, and the edges are cut down from this face to leave a raised panel in the middle.</p></div>
+    <div class="face"><b style="color:var(--mute)">EITHER</b><span>Divider and fit coupon</span><p>The divider has no grooves, so it can face either way. Its blank goes face up anyway, because it shares the base's blank.</p></div>
+  </div>
+</div></header>
+
+<style>
+.blanks{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) minmax(0,1fr);gap:18px;align-items:end}
+.bk figure{margin:0}
+.bk svg{width:100%;height:auto;display:block;overflow:visible}
+.bk .bl{fill:var(--ply);stroke:var(--plyk);stroke-width:1}
+.bk .pt{fill:var(--card);stroke:var(--ink);stroke-width:.7}
+.bk .pk{fill:var(--pk);opacity:.55}
+.bk .ar{fill:none;stroke:var(--acc);stroke-width:.5}
+.bk .af{fill:var(--acc)}
+.bk text{font:600 7px Barlow,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+.bk .z{fill:var(--acc)}
+.bk .pt.b{fill:light-dark(#f3ece0,#2b261f);stroke-dasharray:2 1.2}
+.bk .tr{fill:none;stroke:var(--acc);stroke-width:.9;stroke-dasharray:4 2.5}
+.bk .tr.b{stroke:var(--acc2)}
+.bk .z.b{fill:var(--acc2)}
+.stamp{display:inline-block;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;padding:4px 8px;border:2px solid currentColor;border-radius:3px;color:var(--acc);margin-bottom:8px}
+.stamp.t{color:var(--acc2)}
+.bk h3{font-size:24px;margin-bottom:2px}
+.bk .dim{font-weight:600}
+.bk .meta{color:var(--mute);font-size:15px;margin:4px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;color:var(--mute);font-size:15px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
+@media(max-width:900px){.blanks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band bk"><div class="wrap">
+  <h2 style="font-size:34px;margin-bottom:18px">The three blanks, to scale, as they sit on the machine</h2>
+  <div class="blanks">
+    <figure>
+      <span class="stamp">INSIDE FACE UP</span>
+      <h3>Walls board <span class="dim">· 11 × 6-3/8 in · two runs</span></h3>
+      <svg viewBox="-4 -4 287.4 169.9" role="img" aria-label="Walls board, two runs"><rect class="bl" x="0" y="0" width="279.4" height="161.9"/><path class="pt" d="M157.0 94.6 4.2 94.6 4.2 101.8 7.2 101.8 8.4 101.3 9.5 101.8 10.0 102.9 9.5 104.1 9.5 106.2 10.0 107.4 9.6 108.5 8.7 109.0 7.9 109.0 7.2 108.5 4.2 108.5 4.2 115.8 7.2 115.8 8.4 115.3 9.5 115.8 10.0 116.9 9.5 118.1 9.5 120.3 10.0 121.4 9.6 122.5 8.7 123.1 7.9 123.0 7.2 122.6 4.2 122.6 4.2 129.8 7.2 129.8 8.4 129.3 9.5 129.8 10.0 131.0 9.5 132.1 9.5 134.3 10.0 135.5 9.6 136.5 8.7 137.1 7.9 137.0 7.2 136.6 4.2 136.6 4.2 143.9 7.2 143.9 8.4 143.3 9.5 143.8 10.0 145.0 9.5 146.2 9.5 148.3 10.0 149.5 9.6 150.5 8.7 151.1 7.9 151.1 7.2 150.6 4.2 150.6 4.2 157.7 157.0 157.7 157.0 150.6 154.0 150.6 152.8 151.1 151.6 150.6 151.2 149.5 151.7 148.3 151.7 146.2 151.2 145.0 151.5 143.9 152.5 143.4 153.3 143.4 154.0 143.9 157.0 143.9 157.0 136.6 154.0 136.6 152.8 137.1 151.6 136.6 151.2 135.5 151.7 134.3 151.7 132.1 151.2 131.0 151.5 129.9 152.5 129.3 153.3 129.4 154.0 129.8 157.0 129.8 157.0 122.6 154.0 122.6 152.8 123.1 151.6 122.6 151.2 121.4 151.7 120.3 151.7 118.1 151.2 116.9 151.5 115.9 152.5 115.3 153.3 115.4 154.0 115.8 157.0 115.8 157.0 108.5 154.0 108.5 152.8 109.1 151.6 108.6 151.2 107.4 151.7 106.2 151.7 104.1 151.2 102.9 151.5 101.9 152.5 101.3 153.3 101.3 154.0 101.8 157.0 101.8 157.0 94.6Z"/><path class="pk" d="M6.8 154.7 154.4 154.7 154.4 151.3 6.8 151.3 6.8 154.7Z"/><path class="pk" d="M77.9 151.4 83.2 151.4 83.2 100.4 77.9 100.4 77.9 151.4Z"/><text x="80.6" y="126.2">Front · 01A</text><path class="pt" d="M157.0 24.1 157.0 16.3 93.3 16.3 93.0 19.1 92.2 21.4 91.0 23.6 89.3 25.5 87.1 27.2 84.9 28.3 82.4 28.9 80.0 29.0 77.5 28.6 75.1 27.8 73.3 26.7 71.4 25.1 69.8 23.1 68.7 20.9 68.1 18.8 67.9 16.3 4.2 16.3 4.2 24.1 7.2 24.1 8.4 23.6 9.6 24.1 10.0 25.2 9.5 26.4 9.5 29.2 10.0 30.4 9.6 31.4 8.7 32.0 7.9 32.0 7.2 31.5 4.2 31.5 4.2 39.4 7.2 39.4 8.4 38.9 9.6 39.4 10.0 40.5 9.5 41.7 9.5 44.5 10.0 45.7 9.6 46.8 8.7 47.3 7.9 47.3 7.2 46.8 4.2 46.8 4.2 54.8 7.2 54.8 8.4 54.2 9.6 54.8 10.0 55.9 9.5 57.1 9.5 59.9 10.0 61.1 9.6 62.1 8.7 62.7 7.9 62.6 7.2 62.2 4.2 62.2 4.2 70.1 7.2 70.1 8.4 69.6 9.6 70.1 10.0 71.2 9.5 72.4 9.5 75.2 10.0 76.4 9.6 77.4 8.7 78.0 7.9 78.0 7.2 77.5 4.2 77.5 4.2 85.3 157.0 85.3 157.0 77.5 154.0 77.5 152.8 78.0 151.6 77.5 151.2 76.4 151.7 75.2 151.7 72.4 151.2 71.2 151.5 70.2 152.5 69.6 153.3 69.6 154.0 70.1 157.0 70.1 157.0 62.2 154.0 62.2 152.8 62.7 151.6 62.2 151.2 61.1 151.7 59.9 151.7 57.1 151.2 55.9 151.5 54.8 152.5 54.3 153.3 54.3 154.0 54.8 157.0 54.8 157.0 46.8 154.0 46.8 152.8 47.4 151.6 46.8 151.2 45.7 151.7 44.5 151.7 41.7 151.2 40.5 151.5 39.5 152.5 38.9 153.3 39.0 154.0 39.4 157.0 39.4 157.0 31.5 154.0 31.5 152.8 32.0 151.6 31.5 151.2 30.4 151.7 29.2 151.7 26.4 151.2 25.2 151.5 24.2 152.5 23.6 153.3 23.6 154.0 24.1 157.0 24.1Z"/><path class="pk" d="M6.8 82.3 154.4 82.3 154.4 78.9 6.8 78.9 6.8 82.3Z"/><path class="pk" d="M154.4 18.8 93.0 18.8 91.8 22.2 154.4 22.2 154.4 18.8ZM6.8 22.2 69.3 22.2 68.1 18.8 6.8 18.8 6.8 22.2Z"/><path class="pk" d="M83.2 78.9 83.2 28.7 80.6 29.0 77.9 28.7 77.9 78.9 83.2 78.9Z"/><text x="80.6" y="51.5">Back · 01A</text><path class="pt b" d="M175.3 73.2 275.2 73.2 275.2 67.1 272.2 67.1 271.0 67.7 269.9 67.2 269.4 66.0 269.9 64.8 269.9 62.7 269.4 61.5 269.8 60.5 270.7 59.9 271.5 59.9 272.2 60.4 275.2 60.4 275.2 53.1 272.2 53.1 271.0 53.6 269.9 53.2 269.4 52.0 269.9 50.8 269.9 48.7 269.4 47.5 269.8 46.5 270.7 45.9 271.5 45.9 272.2 46.4 275.2 46.4 275.2 39.1 272.2 39.1 271.0 39.6 269.9 39.1 269.4 38.0 269.9 36.8 269.9 34.7 269.4 33.5 269.8 32.4 270.7 31.9 271.5 31.9 272.2 32.3 275.2 32.3 275.2 25.1 272.2 25.1 271.0 25.6 269.9 25.1 269.4 24.0 269.9 22.8 269.9 20.6 269.4 19.4 269.8 18.4 270.7 17.8 271.5 17.9 272.2 18.3 275.2 18.3 275.2 11.1 272.2 11.1 271.7 11.5 271.0 11.6 270.3 11.4 269.7 10.9 269.4 9.9 269.9 8.7 269.9 4.2 175.3 4.2 175.3 9.4 175.8 10.2 175.7 11.1 175.2 11.9 174.4 12.2 173.7 12.1 173.0 11.7 170.0 11.7 170.0 19.6 173.0 19.6 174.2 19.1 175.4 19.7 175.8 20.8 175.3 21.9 175.3 24.7 175.7 25.4 175.8 26.2 175.4 27.1 174.4 27.5 173.7 27.5 173.0 27.1 170.0 27.1 170.0 35.0 173.0 35.0 174.2 34.5 175.4 35.0 175.8 36.1 175.3 37.3 175.3 40.1 175.7 40.7 175.8 41.4 175.4 42.4 174.4 42.9 173.7 42.8 173.0 42.4 170.0 42.4 170.0 50.3 173.0 50.3 174.2 49.8 175.4 50.3 175.8 51.4 175.3 52.6 175.3 55.4 175.7 56.0 175.8 56.8 175.4 57.7 174.4 58.2 173.7 58.1 173.0 57.7 170.0 57.7 170.0 65.6 173.0 65.6 173.6 65.2 174.3 65.1 175.0 65.3 175.6 65.8 175.8 66.8 175.3 67.9 175.3 73.2Z"/><path class="pk" d="M175.8 10.6 269.5 10.6 269.4 9.8 269.9 8.7 269.9 7.2 175.3 7.2 175.3 9.4 175.8 10.6Z"/><path class="pk" d="M175.3 70.7 275.2 70.7 275.2 67.3 272.1 67.3 271.0 67.7 270.0 67.3 175.8 67.3 175.3 67.9 175.3 70.7Z"/><text x="222.7" y="38.8">Left side · 01B</text><path class="pt b" d="M173.0 89.4 170.0 89.4 170.0 96.7 173.0 96.7 174.2 96.2 175.4 96.6 175.8 97.6 175.7 98.3 175.3 99.0 175.3 101.1 175.7 101.8 175.8 102.6 175.4 103.5 174.4 103.9 173.7 103.9 173.0 103.4 170.0 103.4 170.0 110.7 173.0 110.7 174.2 110.2 175.4 110.7 175.8 111.8 175.3 113.0 175.3 115.1 175.7 115.8 175.8 116.5 175.4 117.4 174.4 118.0 173.7 117.9 173.0 117.5 170.0 117.5 170.0 124.7 173.0 124.7 174.2 124.2 175.4 124.7 175.8 125.8 175.3 127.0 175.3 129.2 175.7 129.7 175.8 130.4 175.4 131.5 174.5 132.0 173.7 131.9 173.0 131.5 170.0 131.5 170.0 138.7 173.0 138.7 174.2 138.2 175.4 138.7 175.8 139.9 175.3 141.1 175.3 143.2 175.7 143.8 175.8 144.5 175.4 145.5 174.5 146.0 173.7 145.9 173.0 145.5 170.0 145.5 170.0 151.5 269.9 151.5 269.9 146.3 269.4 145.2 269.7 144.2 270.3 143.7 271.0 143.5 271.7 143.6 272.2 144.0 275.2 144.0 275.2 136.1 272.2 136.1 271.6 136.5 270.8 136.6 269.9 136.1 269.4 135.1 269.5 134.4 269.9 133.8 269.9 131.0 269.4 129.8 269.8 128.7 271.0 128.1 272.2 128.6 275.2 128.6 275.2 120.7 272.2 120.7 271.6 121.2 270.8 121.2 269.9 120.8 269.4 119.8 269.5 119.1 269.9 118.4 269.9 115.6 269.4 114.4 269.8 113.3 271.0 112.8 272.2 113.3 275.2 113.3 275.2 105.4 272.2 105.4 271.6 105.8 270.8 105.9 269.9 105.4 269.4 104.5 269.5 103.7 269.9 103.1 269.9 100.3 269.4 99.1 269.8 98.0 271.0 97.5 272.2 98.0 275.2 98.0 275.2 90.1 272.2 90.1 271.6 90.5 270.9 90.6 270.0 90.2 269.5 89.5 269.5 88.5 269.9 87.8 269.9 82.5 175.3 82.5 175.3 87.1 175.8 87.9 175.7 88.8 175.2 89.6 174.5 89.9 173.7 89.9 173.0 89.4Z"/><path class="pk" d="M175.7 88.9 269.4 88.9 269.9 87.8 269.9 85.5 175.3 85.5 175.3 87.1 175.8 88.1 175.7 88.9Z"/><path class="pk" d="M170.0 149.0 269.9 149.0 269.9 146.3 269.5 145.6 175.3 145.6 174.2 146.0 173.1 145.6 170.0 145.6 170.0 149.0Z"/><text x="222.5" y="117.1">Right side · 01B</text><rect class="tr" x="1.0" y="13.1" width="159.2" height="147.8"/><rect class="tr b" x="166.8" y="1.0" width="111.5" height="153.7"/><circle class="z" cx="0" cy="161.9" r="4"/><circle class="z b" cx="279.4" cy="0" r="4"/></svg>
+      <p class="meta"><b style="color:var(--acc)">Run 1, <code>01A_LONG</code>:</b> the front and back, zeroed at the orange corner. <b style="color:var(--acc2)">Run 2, <code>01B_SHORT</code>:</b> turn the board end-for-end, zero at the new lower-left corner (the blue dot in this view), and cut the sides (dashed). Each run's boundary trace stays 1 mm inside the board edges. Make one board per box. It needs at least 10.81 × 6.13 in, so your 11 × 6-3/8 boards are fine.</p>
+    </figure>
+    <figure>
+      <span class="stamp">INSIDE FACE UP</span>
+      <h3>Base + divider <span class="dim">· 6-1/8 × 6-1/2 in · two runs</span></h3>
+      <svg viewBox="-4 -4 173.1 179.4" role="img" aria-label="Base and divider board, two runs"><rect class="bl" x="0" y="0" width="165.1" height="171.4"/><path class="pt" d="M151.0 167.3 151.0 68.1 4.2 68.1 4.2 167.3 151.0 167.3Z"/><path class="pk" d="M4.2 167.3 151.0 167.3 151.0 68.1 4.2 68.1 4.2 167.3ZM6.8 70.7 148.4 70.7 148.4 164.7 6.8 164.7 6.8 70.7Z"/><path class="pk" d="M74.9 167.3 80.2 167.3 80.2 68.1 74.9 68.1 74.9 167.3Z"/><text x="77.6" y="117.7">Base · 02A</text><path class="pt b" d="M61.9 4.2 61.9 52.7 160.9 52.7 160.9 4.2 61.9 4.2Z"/><text x="111.4" y="28.4">Divider · 02B</text><rect class="tr" x="1.0" y="64.9" width="153.2" height="105.5"/><rect class="tr b" x="58.8" y="1.0" width="105.3" height="54.8"/><circle class="z" cx="0" cy="171.4" r="4"/><circle class="z b" cx="165.1" cy="0" r="4"/></svg>
+      <p class="meta"><b style="color:var(--acc)">Run 1, <code>02A_BASE</code>:</b> the base, zeroed at the orange corner. <b style="color:var(--acc2)">Run 2, <code>02B_DIV</code>:</b> turn the board end-for-end, zero at the new lower-left corner (the blue dot in this view), and cut the divider (dashed). Neither run needs more than about 4.2 in of Y travel. Drawn on your 6-1/2 × 6-3/4 in blank. Make one per box.</p>
+    </figure>
+    <figure>
+      <span class="stamp t">TOP FACE UP</span>
+      <h3>Lid pair <span class="dim">· 8-3/4 × 6-1/8 in</span></h3>
+      <svg viewBox="0 0 222.1 155.2" role="img" aria-label="Lid pair blank"><rect class="bl" x="0" y="0" width="222.1" height="155.2"/><path class="pt" d="M106.4 4.2 4.2 4.2 4.2 151.0 106.4 151.0 106.4 4.2Z"/><path class="pk" d="M6.8 6.8 106.4 6.8 106.4 4.2 4.2 4.2 4.2 151.0 106.4 151.0 106.4 148.4 6.8 148.4 6.8 6.8Z"/><text x="55.3" y="77.6">Lid A</text><path class="pt" d="M217.9 4.2 115.7 4.2 115.7 151.0 217.9 151.0 217.9 4.2Z"/><path class="pk" d="M118.3 6.8 217.9 6.8 217.9 4.2 115.7 4.2 115.7 151.0 217.9 151.0 217.9 148.4 118.3 148.4 118.3 6.8Z"/><text x="166.8" y="77.6">Lid B</text><circle class="z" cx="0" cy="155.2" r="4"/></svg>
+      <p class="meta">Two lids, turned 90°, with 1/8" of solid wood between them. The art comes out upside down to you, but it reads correctly on the finished lid. Make three blanks: #2+#3, #4+#5, #6+#7. The lid art itself is in <code>svg/03_Lids_*_ENGRAVE_VBIT-20deg.svg</code>.</p>
+    </figure>
+  </div>
+  <div class="key">
+    <span><i style="background:var(--ply);border:1px solid var(--plyk)"></i>blank</span>
+    <span><i style="background:var(--card);border:1px solid var(--ink)"></i>finished part (outline cut through)</span>
+    <span><i style="background:var(--pk);opacity:.55"></i>grooves and slots cut into the face-up side</span>
+    <span><i style="background:var(--acc);border-radius:50%"></i>X/Y zero: lower-left corner</span>
+    <span><i style="border:2px dashed var(--acc);border-radius:0"></i>boundary trace (outer edge of the cuts)</span>
+  </div>
+<style>
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:start;margin-top:30px}
+.fin h3{font-size:24px;margin-bottom:6px}
+.fin .ftab td.up{font-weight:700}
+@media(max-width:900px){.fin{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="fin">
+    <div>
+      <h3>Finished pieces per box</h3>
+      <table class="ftab">
+        <thead><tr><th>Piece</th><th>Finished size (in)</th><th>Face up</th></tr></thead>
+        <tbody><tr><td>Front (lowered wall)</td><td class="n">6.02 × 2.48</td><td class="up">Inside</td></tr><tr><td>Back (thumb notch)</td><td class="n">6.02 × 2.72</td><td class="up">Inside</td></tr><tr><td>Left side</td><td class="n">4.14 × 2.72</td><td class="up">Inside</td></tr><tr><td>Right side</td><td class="n">4.14 × 2.72</td><td class="up">Inside</td></tr><tr><td>Base</td><td class="n">5.78 × 3.91</td><td class="up">Inside</td></tr><tr><td>Divider</td><td class="n">3.90 × 1.91</td><td class="up">Either</td></tr><tr><td>Lid</td><td class="n">5.78 × 4.02</td><td class="up t">Top</td></tr></tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Assembled box</h3>
+      <p class="note" style="margin-top:0">About <b>6.02 × 4.14 × 2.72 in</b> outside. Each compartment is 2.69 × 3.72 in, room for a poker deck (2.5 × 3.5 in) with about 1/10 in to spare each way. The front wall is 2.48 in tall so the lid can slide out over it. Settings: board 5.3 mm, joints −0.25 (coupon 2 pair 5), lid gap 0.05 (strip 2), base gap 0.00 (strip 3), divider slots exactly the board thickness.</p>
+      <p class="note">The fingers on the front and side mesh. Small round bites at the slot corners (dogbones) let the fingers seat fully. The base sits in a groove near the bottom of every wall; on the sides, the lid groove runs out through the front end so the lid can slide out.</p>
+    </div>
+  </div>
+
+</div></section>
+
+<style>
+.cp{border-top:1px solid var(--line)}
+.cpg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}
+.cp h2{font-size:34px;margin-bottom:6px}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-top:12px;font-size:15px}
+.rows>b{font-family:"Barlow Condensed",sans-serif;font-size:17px;white-space:nowrap}
+.cp h3{font-size:22px;margin:18px 0 6px}
+.cp ol{margin:0;padding-left:1.3em}.cp li{margin:0 0 8px}
+.ftab{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.ftab th,.ftab td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.ftab th{font:700 15px "Barlow Condensed",sans-serif;color:var(--mute);border-bottom:2px solid var(--ink)}
+.ftab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pips{color:var(--acc);letter-spacing:2px;white-space:nowrap}
+.good{background:light-dark(#fbe6d6,#3a2618)}
+@media(max-width:900px){.cpg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cp" id="coupon"><div class="wrap cpg">
+  <div>
+    <span class="stamp" style="color:var(--mute)">EITHER FACE UP</span>
+    <h2>Fit coupon 2: a tighter range</h2>
+    <p class="note" style="margin:0 0 8px"><b>Coupon 1 result:</b> even the tightest pieces were loose. The fingers wiggled, and the lid strip was slightly loose. Your machine cuts a little wide, so coupon 2 tests tighter settings.</p>
+    <p class="note" style="margin:0 0 12px">Cut it once, on a 6-3/8 × 4 in blank of the same board, with the 1/8" end mill: <code>00_COUPON2_EM18.nc</code>, about 33 min. Before cutting the tabs, pencil the column number (1 to 5, from the left) on each finger piece and 1 to 3 on the strips. The layout is drawn in <code>svg/00_FitCoupon2.svg</code>.</p>
+    <div class="rows">
+      <b>Back row</b><span>The <b>slide test</b>: a groove block (the blank one with the grey groove) and three <b>tongue strips</b> marked with 1, 2 and 3 dots. Each strip has a thin tongue along one long edge.</span>
+      <b>Middle row</b><span><b>Finger piece B</b>: one finger sticking out of the end. Pairs 1 to 5, left to right.</span>
+      <b>Front row</b><span><b>Finger piece A</b>: two fingers with a slot between them. Pairs 1 to 5, left to right.</span>
+      <b>Dots</b><span><b>On coupon 2, more dots means tighter</b>, for both the finger pairs and the strips. Pieces with 4 or 5 dots have them split over two rows.</span>
+    </div>
+  </div>
+  <div>
+    <h3 style="margin-top:0">1. Test the finger pairs</h3>
+    <ol>
+      <li>Cut the pieces free and sand off the tab nubs. Don't sand the fingers.</li>
+      <li>Take an A and a B with the <b>same number of dots</b>. Hold them at a right angle like a box corner and push B's single finger into A's slot.</li>
+      <li>Start at 1 dot and work up: each step is 0.05 mm tighter per finger face. In the drawing, the fingers are wider than the slots, which makes up for the extra width your machine cuts.</li>
+    </ol>
+    <table class="ftab">
+      <thead><tr><th>Dots</th><th>Fit value to enter</th></tr></thead>
+      <tbody>
+        <tr><td class="pips">●</td><td class="n">−0.05</td></tr>
+        <tr><td class="pips">●●</td><td class="n">−0.10</td></tr>
+        <tr><td class="pips">●●●</td><td class="n">−0.15</td></tr>
+        <tr><td class="pips">●●●●</td><td class="n">−0.20</td></tr>
+        <tr class="good"><td class="pips">●●●●●</td><td class="n">−0.25 · chosen</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>The right one</b> goes together with firm hand pressure, needs no mallet, and doesn't wobble once it's in. Glue swells the wood a little, so if two pairs feel close, choose the looser one (fewer dots). If 1 dot is already too tight, use −0.025.</p>
+
+    <h3>2. Test the lid slide</h3>
+    <ol>
+      <li>Stand a tongue strip on its <b>thin tongue edge</b>, set the tongue into the block's groove, and slide it along the full length.</li>
+      <li>Try all three. More dots means a thicker tongue, so a tighter slide.</li>
+    </ol>
+    <table class="ftab">
+      <thead><tr><th>Strip dots</th><th>Lid gap value to enter</th></tr></thead>
+      <tbody>
+        <tr><td class="pips">●</td><td class="n">0.10</td></tr>
+        <tr class="good"><td class="pips">●●</td><td class="n">0.05 · chosen for the lid</td></tr>
+        <tr class="good"><td class="pips">●●●</td><td class="n">0.00 · chosen for base and divider</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>The right one</b> slides the whole way with a light push and doesn't rattle. The lid rubs along a longer edge than the strip, so if you're unsure, choose the looser one (fewer dots).</p>
+
+    <h3>3. Results: locked in</h3>
+    <p class="note" style="margin-top:0"><b>Chosen:</b> finger pair 5 (<b>−0.25</b>), lid strip 2 (<b>0.05</b>, so the lid slides a little easier), base and divider strip 3 (<b>0.00</b>, snug for glue). <b>The files in <code>SD_CARD</code> already use these settings and are ready to cut.</b> To change them later, double-click <code>Regenerate_CardBox.pyw</code>. It opens with these values, and it has separate <b>Finger fit</b>, <b>Lid tongue gap</b> and <b>Base &amp; divider gap</b> settings.</p>
+  </div>
+</div></section>
+
+<style>
+.cut{background:var(--card);border-block:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:700 15px "Barlow Condensed",sans-serif;color:var(--mute);border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.nw{white-space:nowrap}
+.up{font-weight:700;color:var(--acc);white-space:nowrap}.up.t{color:var(--acc2)}
+code{font:13.5px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:light-dark(#f1e7d6,#2b2620);padding:1px 4px;border-radius:3px}
+tfoot td{font-weight:600;border-bottom:0}
+.note{color:var(--mute);font-size:15px;margin:12px 0 0;max-width:80ch}
+</style>
+<section class="band cut"><div class="wrap">
+  <h2 style="font-size:34px;margin-bottom:6px">Full cut list</h2>
+  <p class="note" style="margin:0 0 16px">The sizes are minimums. Bigger is fine, because the parts are placed from the lower-left corner and any extra wood just sits along the top and right edges. Cut-to sizes are the minimum rounded up to the next 1/8". Every file leaves 1 mm (about 1/32") of wood outside its cuts and 3 mm (1/8") of solid wood between neighbouring parts, so the tabs always have something to hold. Board thickness stays in mm (5.3 mm) because that's what the calipers and files use.</p>
+  <table class="stack">
+    <thead><tr><th>Blank</th><th>Qty</th><th>Cut to (in)</th><th>Minimum (in)</th><th>Face up</th><th>Parts on it</th><th>SD card file · bit</th><th>~Cutting time</th></tr></thead>
+    <tbody>
+      <tr><td>Fit coupon 2</td><td class="n">1</td><td class="n"><b>6-3/8 × 4</b></td><td class="n">6.30 × 3.94</td><td class="up" style="color:var(--mute)">Either</td><td>5 finger-fit pairs, slide-test block, 3 tongue strips · <a href="#coupon">how to read it</a></td><td><code>00_COUPON2_EM18.nc</code> · 1/8" end mill</td><td class="n">33 min</td></tr>
+      <tr><td>Walls</td><td class="n">6</td><td class="n"><b>11 × 6-1/4</b></td><td class="n">10.81 × 6.13</td><td class="up">Inside</td><td>1. Front, Back<br>2. Left side, Right side (board turned end-for-end)</td><td>1. <code>01A_LONG_EM18.nc</code> · 1/8" end mill<br>2. <code>01B_SHORT_EM18.nc</code> · 1/8" end mill</td><td class="n">30 + 24 min</td></tr>
+      <tr><td>Base + divider</td><td class="n">6</td><td class="n"><b>6-1/8 × 6-1/2</b></td><td class="n">6.11 × 6.47</td><td class="up">Inside</td><td>1. Base<br>2. Divider (board turned end-for-end)</td><td>1. <code>02A_BASE_EM18.nc</code> · 1/8" end mill<br>2. <code>02B_DIV_EM18.nc</code> · 1/8" end mill</td><td class="n">~17 + 6 min</td></tr>
+      <tr><td>Lids #2 + #3</td><td class="n">1</td><td class="n"><b>8-3/4 × 6-1/8</b></td><td class="n">8.74 × 6.11</td><td class="up t">Top</td><td>Lid 2 of 7, Lid 3 of 7</td><td>1. <code>L23_1_ENG_VBIT.nc</code> · 20° V-bit<br>2. <code>L23_2_CUT_EM18.nc</code> · 1/8" end mill</td><td class="n">65 + 28 min</td></tr>
+      <tr><td>Lids #4 + #5</td><td class="n">1</td><td class="n"><b>8-3/4 × 6-1/8</b></td><td class="n">8.74 × 6.11</td><td class="up t">Top</td><td>Lid 4 of 7, Lid 5 of 7</td><td>1. <code>L45_1_ENG_VBIT.nc</code> · 20° V-bit<br>2. <code>L45_2_CUT_EM18.nc</code> · 1/8" end mill</td><td class="n">65 + 28 min</td></tr>
+      <tr><td>Lids #6 + #7</td><td class="n">1</td><td class="n"><b>8-3/4 × 6-1/8</b></td><td class="n">8.74 × 6.11</td><td class="up t">Top</td><td>Lid 6 of 7, Lid 7 of 7</td><td>1. <code>L67_1_ENG_VBIT.nc</code> · 20° V-bit<br>2. <code>L67_2_CUT_EM18.nc</code> · 1/8" end mill</td><td class="n">65 + 28 min</td></tr>
+    </tbody>
+    <tfoot><tr><td>Total</td><td class="n">16</td><td colspan="2">about 6 sq ft of 5.3 mm board, before saw kerf</td><td colspan="4"></td></tr></tfoot>
+  </table>
+  <p class="note">The times count cutting moves only, so allow extra for plunges and bit changes. The small “1st Edition · 2021 #N of 7” text is carved out solid, slowly, to avoid tear-out, so it takes about half of the engraving time. Only the V-bit engraving is on the SD card. A 1.2 mm flat-bit version is in the <code>gcode</code> folder, but it is a replacement for the V-bit file, <b>never</b> a second pass.</p>
+  <p class="note">If one piece breaks or comes out wrong, copy just that piece's file from the <code>SD_CARD_recuts</code> folder to the card. The blank sizes for those are below.</p>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Re-cut blanks for single parts</summary>
+  <div class="scroll"><table class="stack" style="margin-top:6px">
+    <thead><tr><th>Part</th><th>Cut to (in)</th><th>Minimum (in)</th><th>Face up</th><th>SD card file</th></tr></thead>
+    <tbody>
+      <tr><td>Front</td><td class="n"><b>6-3/8 × 2-7/8</b></td><td class="n">6.34 × 2.81</td><td class="up">Inside</td><td><code>R_FRONT_EM18.nc</code></td></tr>
+      <tr><td>Back</td><td class="n"><b>6-3/8 × 3-1/8</b></td><td class="n">6.34 × 3.04</td><td class="up">Inside</td><td><code>R_BACK_EM18.nc</code></td></tr>
+      <tr><td>Left side</td><td class="n"><b>4-1/2 × 3-1/8</b></td><td class="n">4.47 × 3.04</td><td class="up">Inside</td><td><code>R_LSIDE_EM18.nc</code></td></tr>
+      <tr><td>Right side</td><td class="n"><b>4-1/2 × 3-1/8</b></td><td class="n">4.47 × 3.04</td><td class="up">Inside</td><td><code>R_RSIDE_EM18.nc</code></td></tr>
+      <tr><td>Base</td><td class="n"><b>6-1/8 × 4-1/4</b></td><td class="n">6.11 × 4.23</td><td class="up">Inside</td><td><code>R_BASE_EM18.nc</code></td></tr>
+      <tr><td>Divider</td><td class="n"><b>4-1/4 × 2-1/4</b></td><td class="n">4.22 × 2.24</td><td class="up" style="color:var(--mute)">Either</td><td><code>R_DIV_EM18.nc</code></td></tr>
+    </tbody>
+  </table></div></details>
+</div></section>
+
+<style>
+.sd{background:var(--ply);border-block:1px solid var(--plyk)}
+.sd h2{font-size:30px;margin-bottom:8px}
+.path{font:600 15px/1.5 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--plyk);border-radius:6px;padding:10px 14px;overflow-wrap:anywhere;margin:8px 0}
+.sdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sdg ol{margin:0;padding-left:1.3em}.sdg li{margin:0 0 8px}
+@media(max-width:820px){.sdg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sd"><div class="wrap sdg">
+  <div>
+    <h2>What goes on the micro SD card</h2>
+    <ol>
+      <li>Open the pattern's
+        <div class="path">SD_CARD</div> folder.</li>
+      <li>Copy <b>the 11 files inside it</b> (not the folder) to the <b>root</b> of the micro SD card. The controller doesn't list files that are inside folders.</li>
+      <li>Leave <code>probe.txt</code> and <code>Spindle Laser.txt</code> on the card, because the controller uses them.</li>
+      <li>Only if a piece needs re-cutting, also copy its file from <code>SD_CARD_recuts</code>.</li>
+    </ol>
+    <p class="note">The card names are short because the controller shows only 19 characters. <code>EM18</code> means the 1/8" end mill, <code>L23</code> means lids #2 and #3, and <code>_1_</code> runs before <code>_2_</code>.</p>
+  </div>
+  <div>
+    <h2>If you need to regenerate</h2>
+    <ol>
+      <li>Double-click
+        <div class="path">Regenerate_CardBox.pyw</div>
+        A small window opens, with no console.</li>
+      <li>The first time only, click <b>Install required Python parts</b>. This needs Python 3 from python.org.</li>
+      <li>Enter the board thickness and the coupon fit, then click <b>Regenerate all files</b>.</li>
+      <li>Copy the new contents of <code>SD_CARD</code> to the card, replacing the old files.</li>
+    </ol>
+    <p class="note">The long-named originals stay in <code>gcode\</code> and the Easel versions in <code>svg\</code>.</p>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.steps h2{font-size:30px;margin-bottom:10px}
+.steps ol{margin:0;padding-left:1.3em}.steps li{margin:0 0 10px}
+.tick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tick label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer;font-weight:600}
+.tick input{width:20px;height:20px;accent-color:var(--acc)}
+.tick label:has(input:checked){opacity:.55;text-decoration:line-through}
+.tick h3{grid-column:1/-1;font-size:19px;margin:10px 0 0;color:var(--mute)}
+.reset{margin-top:12px;font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.reset:focus-visible,.tick input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap steps">
+  <div>
+    <h2>Before every blank</h2>
+    <ol>
+      <li><b>Measure the board with calipers.</b> The files assume <b>5.3 mm</b>. If it's different, regenerate with <code>--thickness</code> before cutting, because the fingers and grooves depend on it.</li>
+      <li>Put the correct face up (see the stamps above), then tape or clamp the blank. Keep clamps outside the blank and below Z +5 mm.</li>
+      <li>Zero <b>X/Y at the lower-left corner</b> of the blank and <b>Z on its top surface</b>.</li>
+      <li><b>Walls, and base + divider, each take two runs on one board.</b> Same idea for both: run the <code>A</code> file, turn the board end-for-end so the uncut end is at the lower left, re-zero X/Y on that corner, and run the <code>B</code> file (<code>01A_LONG</code> then <code>01B_SHORT</code>; <code>02A_BASE</code> then <code>02B_DIV</code>). Each run is short enough to stay clear of the limit switches.</li>
+      <li><b>Watch the boundary trace.</b> Every file starts with the spindle <b>off</b>. The bit rises to Z +5 mm, traces a rectangle around the outer edge of everything that file will cut, returns to X0 Y0, and only then starts the spindle. If the trace would hit a clamp or leave the board, stop the job right there.</li>
+      <li>For lids, put the V-bit in with about 15–20 mm sticking out, so Z isn't near the bottom of its travel, and zero Z with the paper method. Run the <code>_1_ENG</code> file: its boundary trace is the <b>full lid cutout area</b>, so one trace shows where the whole job will reach. Then put in the 1/8" end mill, <b>re-zero only Z</b>, and run the <code>_2_CUT</code> file. Each lid blank gets exactly these two files.</li>
+      <li>Parts stay attached to the board by small holding tabs. Cut the tabs with a knife and sand off the nubs.</li>
+    </ol>
+    <p class="note">Cut the fit coupon first, then regenerate with the fit value that worked best (double-click <code>Regenerate_CardBox.pyw</code>), before you cut the 15 box blanks.</p>
+  </div>
+  <div>
+    <h2>Progress</h2>
+    <div class="tick" id="tick"></div>
+    <button class="reset" id="reset" type="button">Clear all ticks</button>
+  </div>
+</div></section>
+
+<script>
+{
+const items=[['Setup',['Fit coupon 1','Fit coupon 2','Regenerated with results']],['Walls',[1,2,3,4,5,6].map(i=>'Box '+(i+1)+' walls')],['Base + divider',[1,2,3,4,5,6].map(i=>'Box '+(i+1)+' base')],['Lids',['Lids 2+3','Lids 4+5','Lids 6+7']]];
+const KEY='cardbox-cutlist-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){done={}}
+const box=document.getElementById('tick');
+box.innerHTML=items.map(([h,list])=>'<h3>'+h+'</h3>'+list.map(t=>{const id='t-'+t.replace(/[^a-z0-9]/gi,'');return '<label for="'+id+'"><input type="checkbox" id="'+id+'" data-k="'+t+'"'+(done[t]?' checked':'')+'>'+t+'</label>'}).join('')).join('');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+box.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;save()});
+document.getElementById('reset').addEventListener('click',()=>{done={};save();box.querySelectorAll('input').forEach(i=>i.checked=false)});
+}
+</script>
+</body>
+</html>

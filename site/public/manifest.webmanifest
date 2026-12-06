@@ -1,0 +1,9 @@
+{
+  "name": "CNC Patterns",
+  "short_name": "CNC Patterns",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6efe3",
+  "theme_color": "#e3c28f",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
